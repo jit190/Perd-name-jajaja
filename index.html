@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Perdónameee Ali</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    background:#ffe6f0;
+}
+
+h1{
+    margin-top:30px;
+}
+
+#imagen{
+    width:250px;
+    margin-top:20px;
+}
+
+.botones{
+    margin-top:20px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#si{
+    background:green;
+    color:white;
+}
+
+#no{
+    background:red;
+    color:white;
+}
+
+#mensajeFinal{
+    display:none;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>¿Me perdonas?</h1>
+
+<img id="imagen" src="Imagen para codigos/imagen1.jpg">
+
+<div class="botones">
+    <button id="si">Sí 🤍</button>
+    <button id="no">No </button>
+</div>
+
+<div id="mensajeFinal">
+    <h2>Te prometo que inetare no molestarte cuando este borracho , pero lo mas importante evitare estar asi 🙃</h2>
+    <img src="Imagen para codigos/final.gif" width="250">
+</div>
+
+<script>
+
+let frasesNo = [
+"¿Segura que no?",
+"¿En serio no me perdonas?",
+"¿De verdad?",
+"¿Me quieres hacer llorar?",
+"¿Estás segura?",
+"Por favooooooor",
+"Perdonameeeee 😭"
+];
+
+let imagenes = [
+"Imagen para codigos/imagen1.jpg",
+"Imagen para codigos/imagen2.png",
+"Imagen para codigos/imagen3.jpg",
+"Imagen para codigos/imagen4.jpg",
+"Imagen para codigos/imagen5.jpg",
+"Imagen para codigos/llorando.gif"
+];
+
+let contador = 0;
+let tamaño = 20;
+
+document.getElementById("no").addEventListener("click", function(){
+
+// Cambiar texto del botón
+this.innerText = frasesNo[contador % frasesNo.length];
+
+// Cambiar imagen
+document.getElementById("imagen").src = imagenes[contador % imagenes.length];
+
+contador++;
+
+// Hacer crecer botón Sí
+tamaño += 8;
+document.getElementById("si").style.fontSize = tamaño + "px";
+
+});
+
+document.getElementById("si").addEventListener("click", function(){
+
+document.querySelector(".botones").style.display="none";
+document.getElementById("imagen").style.display="none";
+document.getElementById("mensajeFinal").style.display="block";
+
+});
+
+</script>
+
+</body>
+</html>
